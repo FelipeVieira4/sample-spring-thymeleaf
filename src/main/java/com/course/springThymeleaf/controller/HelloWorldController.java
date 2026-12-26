@@ -23,4 +23,12 @@ public class HelloWorldController {
         processFormodel.addAttribute("mensage", mensage);
         return "processForm";
     }
+
+    @RequestMapping("/processForm2")
+    public String processForm(@RequestParam("studentName") String studentName,Model processFormodel) {
+        
+        String mensage = studentName.toUpperCase();
+        processFormodel.addAttribute("mensage", mensage);
+        return "processForm";
+    }
 }
