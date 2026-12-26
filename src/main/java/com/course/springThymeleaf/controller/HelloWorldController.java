@@ -5,6 +5,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @Controller
 public class HelloWorldController {
     
@@ -15,7 +17,10 @@ public class HelloWorldController {
     
 
     @RequestMapping("/processForm")
-    public String processForm(Model processFormodel) {
+    public String processForm(HttpServletRequest request,Model processFormodel) {
+        
+        String mensage = request.getParameter("studentName").toUpperCase();
+        processFormodel.addAttribute("mensage", mensage);
         return "processForm";
     }
 }
