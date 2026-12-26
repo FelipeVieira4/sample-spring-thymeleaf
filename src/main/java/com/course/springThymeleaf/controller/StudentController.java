@@ -24,6 +24,28 @@ public class StudentController {
         countries.add("Suécia");
         theModel.addAttribute("countries",countries);
 
+        List<String> favoriteSystemsList = new ArrayList<String>();
+        favoriteSystemsList.add("Unix");
+        favoriteSystemsList.add("Linux");
+        favoriteSystemsList.add("Windows");
+        favoriteSystemsList.add("MacOS");
+        favoriteSystemsList.add("FreeBSD");
+        theModel.addAttribute("systems",favoriteSystemsList);
+
+        List<String> favoriteLanguageList = new ArrayList<String>();
+        favoriteLanguageList.add("C");
+        favoriteLanguageList.add("C++");
+        favoriteLanguageList.add("C#");
+        favoriteLanguageList.add("Java");
+        favoriteLanguageList.add("Perl");
+        favoriteLanguageList.add("Dart");
+        favoriteLanguageList.add("Ruby");
+        favoriteLanguageList.add("Rust");
+        favoriteLanguageList.add("Python");
+        favoriteLanguageList.add("Go");
+        favoriteLanguageList.add("Lua");
+        theModel.addAttribute("languages",favoriteLanguageList);
+
         return "studentForm";
     }
     
