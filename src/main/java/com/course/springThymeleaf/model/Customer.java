@@ -1,5 +1,7 @@
 package com.course.springThymeleaf.model;
 
+import com.course.springThymeleaf.validation.CourseCode;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -26,6 +28,10 @@ public class Customer {
     @Max(value=10, message="Free passes must be less than or equal to 10")
     private Integer freePasses;
     
+    @NotNull(message="Course is required")
+    @CourseCode(value = "ENG", message="Course don't start with ENG")
+    private String course;
+
     public Customer() {        
     }
 
@@ -59,5 +65,13 @@ public class Customer {
 
     public void setFreePasses(Integer freePasses) {
         this.freePasses = freePasses;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
     }
 }

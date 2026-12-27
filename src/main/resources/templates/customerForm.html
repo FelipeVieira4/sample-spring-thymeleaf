@@ -16,6 +16,8 @@
         <br><br>
         Free passes: <input type="text" th:field="*{freePasses}" />
         <br><br>
+        Course: <input type="text" th:field="*{course}" />
+        <br><br>
         <input type="submit" value="Submit" />
 
         <br><br>
@@ -36,6 +38,11 @@
         <br><br>
         <span th:if="${#fields.hasErrors('freePasses')}"
           th:errors="*{freePasses}"
+          class="error"></span>
+
+        <br><br>
+        <span th:if="${#fields.hasErrors('course')}"
+          th:errors="*{course}"
           class="error"></span>
     </form>
     </body>
