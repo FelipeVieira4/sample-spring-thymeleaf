@@ -5,9 +5,13 @@ import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import com.course.springThymeleaf.model.Student;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.PostMapping;
 
 
@@ -15,7 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class StudentController {
 
     @GetMapping("/showStudentForm")
-    public String getMethodName(Model theModel) {
+    public String showStudentForm(Model theModel) {
         theModel.addAttribute("student",new Student());
 
         List<String> countries = new ArrayList<String>();
@@ -50,9 +54,12 @@ public class StudentController {
     }
     
     @PostMapping("/showStudentProcess")
-    public String showStudentProcess(@ModelAttribute("student") Student student, Model theModel) {
+    public String showStudentProcess(@Valid @ModelAttribute("student") Student student,
+                                    BindingResult bindingResult,
+                                    Model theModel) {
         //theModel.addAttribute("student", student);
 
+        if (bindingResult.hasErrors()) return "studentForm"; 
         return "studentProcess";
     }
     

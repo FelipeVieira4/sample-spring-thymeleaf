@@ -33,6 +33,17 @@
 
         <br><br>
         <input type="submit" value="Submit" />
+
+
+        <br><br>
+        <span th:if="${#fields.hasErrors('firstName')}"
+          th:errors="*{firstName}"
+          class="error"></span>
+
+        <br><br>
+        <span th:if="${#fields.hasErrors('lastName')}"
+          th:errors="*{lastName}"
+          class="error"></span>
     </form>
     </body>
 </html>

@@ -1,8 +1,19 @@
 package com.course.springThymeleaf.model;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class Student {
-    private String firstName;
-    private String lastName;
+
+    @NotNull(message = "First name is required")
+    @Size(min = 1, message = "First name is required")
+    private String firstName = "";
+
+    @NotNull(message = "Last name is required")
+    @Size(min = 1, message = "Last name is required")
+    private String lastName = "";
+    
     private String country;
 
     private String favoriteLanguage;
