@@ -1,5 +1,7 @@
 package com.course.springThymeleaf.model;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Pattern;
@@ -19,6 +21,11 @@ public class Customer {
     private String postalCode = "";
 
 
+    @NotNull(message="Free passes are required")
+    @Min(value=0, message="Free passes ust be greater than or equal to zero")
+    @Max(value=10, message="Free passes must be less than or equal to 10")
+    private Integer freePasses;
+    
     public Customer() {        
     }
 
@@ -44,5 +51,13 @@ public class Customer {
 
     public void setPostalCode(String postalCode) {
         this.postalCode = postalCode;
+    }
+
+    public Integer getFreePasses() {
+        return freePasses;
+    }
+
+    public void setFreePasses(Integer freePasses) {
+        this.freePasses = freePasses;
     }
 }

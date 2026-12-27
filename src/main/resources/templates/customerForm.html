@@ -14,6 +14,8 @@
         <br><br>
         Postal Code: <input type="text" th:field="*{postalCode}" />
         <br><br>
+        Free passes: <input type="text" th:field="*{freePasses}" />
+        <br><br>
         <input type="submit" value="Submit" />
 
         <br><br>
@@ -29,6 +31,11 @@
         <br><br>
         <span th:if="${#fields.hasErrors('postalCode')}"
           th:errors="*{postalCode}"
+          class="error"></span>
+
+        <br><br>
+        <span th:if="${#fields.hasErrors('freePasses')}"
+          th:errors="*{freePasses}"
           class="error"></span>
     </form>
     </body>
